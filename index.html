@@ -314,117 +314,68 @@ const CONFIG = {
   name: 'Sofía',
   fullName: 'Sofía Sierra Garzón',
   headline: 'Systems Engineering student at Pontificia Universidad Javeriana · Product, Data & AI',
-  cvUrl: '',                 // paste a public link to your CV (PDF) here
-  contact: { email: 'sofia.sierrag06@gmail.com', email2: 'sofia-sierra@javeriana.edu.co', linkedin: 'https://www.linkedin.com/in/sofia-sierra-garzon-23a6973a0', github: 'https://github.com/sofia-sierra2' },
+  cvUrl: 'https://drive.google.com/file/d/1q50uX3HXLXptcGzDeWerVf1BiJtUYSE6/view?usp=sharing',
+  contact: {
+    email: 'sofia.sierrag06@gmail.com',
+    email2: 'sofia-sierra@javeriana.edu.co',
+    linkedin: 'https://www.linkedin.com/in/sofia-sierra-garzon-23a6973a0',
+    github: 'https://github.com/sofia-sierra2'
+  },
   projects: [
-    {
-  name: 'MatchIng',
-  role: 'Project Lead',
-  line: 'A platform that connects students with academic and professional opportunities.',
-  problem: 'Students need an easier way to find opportunities offered by their Faculty.',
-  contribution: 'I lead the FING FUTURE 2026 pilot. The platform is built with Next.js and Supabase, using PostgreSQL and row-level security.',
-  stack: ['Next.js', 'Supabase', 'PostgreSQL'],
-  github: ''
-},
-    {
-  name: 'Eventix',
-  role: 'Product Owner',
-  line: 'An events marketplace where users can explore venues using AR and get AI recommendations.',
-  problem: 'Finding and comparing event venues can be time-consuming.',
-  contribution: 'I led product planning, interviewed 3 industry experts and around 30 potential users, and created the Lean Canvas and market analysis. I also designed the PostgreSQL database and led 7 Scrum sprints with a team of 5.',
-  stack: ['Product Management', 'Scrum', 'PostgreSQL', 'AR', 'AI'],
-  github: ''
-},
-    {
-  name: 'MedTrack',
-  role: 'Software Engineer',
-  line: 'A platform that helps users manage medications and reminders.',
-  problem: 'Managing medication schedules and keeping track of doses can be difficult.',
-  contribution: 'I developed backend features using Python and FastAPI, set up Docker and GitHub Actions, and worked on the migration to MongoDB Atlas. The backend has 191 tests and 89.5% test coverage. Worked in a team of 6 using Scrum.',
-  stack: ['Python', 'FastAPI', 'REST APIs', 'Docker', 'MongoDB', 'GitHub Actions'],
-  github: ''
-}
-    /* More projects (add only the facts you can back up, then remove the comment marks):
-    , { name: 'SmartPark', role: '...', line: '', problem: '', contribution: '', stack: [], github: '' }
-    , { name: 'Mars rover simulator', role: 'Developer', line: 'C++ command system for a Mars rover simulation.', problem: '', contribution: '', stack: ['C++'], github: '' }
-    */
+    { name: 'MatchIng', role: 'Project Lead', line: 'A platform that connects students with academic and professional opportunities.', problem: 'Students need an easier way to find opportunities offered by their Faculty.', contribution: 'I lead the FING FUTURE 2026 pilot. The platform is built with Next.js and Supabase, using PostgreSQL and row-level security.', stack: ['Next.js', 'Supabase', 'PostgreSQL'], github: '' },
+    { name: 'Eventix', role: 'Product Owner', line: 'An events marketplace where users can explore venues using AR and get AI recommendations.', problem: 'Finding and comparing event venues can be time-consuming.', contribution: 'I led product planning, interviewed 3 industry experts and around 30 potential users, and created the Lean Canvas and market analysis. I also designed the PostgreSQL database and led 7 Scrum sprints with a team of 5.', stack: ['Product Management', 'Scrum', 'PostgreSQL', 'AR', 'AI'], github: '' },
+    { name: 'MedTrack', role: 'Software Engineer', line: 'A platform that helps users manage medications and reminders.', problem: 'Managing medication schedules and keeping track of doses can be difficult.', contribution: 'I developed backend features using Python and FastAPI, set up Docker and GitHub Actions, and worked on the migration to MongoDB Atlas. The backend has 191 tests and 89.5% test coverage. I worked in a team of 6 using Scrum.', stack: ['Python', 'FastAPI', 'REST APIs', 'Docker', 'MongoDB', 'GitHub Actions'], github: '' }
   ],
   education: {
-  university: 'Pontificia Universidad Javeriana',
-  degree: 'Systems Engineering',
-  gpa: '4.62 / 5.0',
-  school: 'Marymount School Medellín',
-  extra: ['Languages']
-},
-about: 'I am a Systems Engineering student at Pontificia Universidad Javeriana with experience in product management, team leadership and backend development with Python. I enjoy building software, working with data and exploring how AI can solve real-world problems.',  interests: ['Product management', 'Data', 'AI', 'Building things that solve real problems'],
+    university: 'Pontificia Universidad Javeriana',
+    degree: 'Systems Engineering',
+    gpa: '4.62 / 5.0',
+    school: 'Marymount School Medellín',
+    extra: ['Languages']
+  },
+  about: 'I am a Systems Engineering student at Pontificia Universidad Javeriana with experience in product management, team leadership and backend development with Python. I enjoy building software, working with data and exploring how AI can help solve real-world problems.',
+  interests: ['Product management', 'Data', 'AI', 'Building things that solve real problems'],
   achievements: ['Tecnológico de Monterrey Bootcamp', 'Science & Technology Fair', 'Insignia Magis', 'Volunteering experiences'],
-  experience: ['Lumni': {
-  tag: 'Technology Intern · Nov 2026 – Jan 2027',
-  text: 'Working with the Technology team to automate the creation of applications for university and corporate funding opportunities.'
-},
-
-'Administrative Monitor': {
-  tag: 'Programming Section, Systems Engineering · 2025 – 2026',
-  text: 'Helped organize class schedules, exams and faculty assignments. Supported communication between professors and students.'
-},
-
-'Academic Monitor': {
-  tag: 'Introduction to Programming · 2025',
-  text: 'Supported 20–25 students each week by answering questions, guiding exercises and explaining programming concepts.'
-},],
-  skills: ['Product': {
-  tag: 'Skills',
-  text: 'Scrum and backlog management\nLean Canvas\nUser interviews\nMarket analysis'
-},
-
-'Data & Code': {
-  tag: 'Skills',
-  text: 'Python, SQL, Java and C++\nPostgreSQL and MongoDB\nMicrosoft Excel'
-},
-
-'Tools': {
-  tag: 'Skills',
-  text: 'FastAPI and REST APIs\nGit and GitHub\nDocker and GitHub Actions\nGoogle Workspace'
-},],
+  experience: ['Lumni', 'Administrative Monitor', 'Academic Monitor'],
+  skills: ['Product', 'Data & Code', 'Tools'],
   info: {
     'Pontificia Universidad Javeriana': { tag: 'B.Sc. Systems Engineering · 2024 – Present', text: '5th semester\nCumulative GPA 4.62 / 5.0' },
     'Marymount School Medellín': { tag: 'High school · 2012 – 2024', text: 'High School Diploma\nCambridge IGCSE and Colombian curriculum' },
     'Languages': { tag: 'Languages', text: 'Spanish: native\nEnglish: C1, IELTS 8.0 (2024)\nFrench: B1, DELF B1 (2023)' },
-    'Product': { tag: 'Skills', text: 'Scrum and backlog management\nLean Canvas and market analysis\nUser interviews' },
-    'Data & Code': { tag: 'Skills', text: 'Python, SQL, Java, C++\nPostgreSQL and MongoDB\nMicrosoft Excel' },
-    'Tools': { tag: 'Skills', text: 'FastAPI and REST APIs\nGit, GitHub and GitHub Actions\nDocker\nGoogle Workspace' },
-    'Lumni': { tag: 'Technology Intern · Nov 2026 – Jan 2027', text: 'Technology team.\nAutomating the creation of application calls for university and corporate-fund opportunities.' },
-    'Administrative Monitor': { tag: 'Programming Section, Systems Engineering · 2025 – 2026', text: 'Supported semester planning: exam scheduling, faculty assignments and class organization.\nActed as the liaison between faculty and students to keep programming courses running smoothly.' },
-    'Academic Monitor': { tag: 'Introduction to Programming · 2025', text: 'Supported a class of 20 to 25 students, 4 hours a week.\nAnswered questions, guided exercises and reinforced core concepts.' },
+    'Product': { tag: 'Product skills', text: 'Scrum and backlog management\nLean Canvas and market analysis\nUser interviews\nProduct planning' },
+    'Data & Code': { tag: 'Programming and data', text: 'Python, SQL, Java and C++\nPostgreSQL and MongoDB\nMicrosoft Excel' },
+    'Tools': { tag: 'Development tools', text: 'FastAPI and REST APIs\nGit, GitHub and GitHub Actions\nDocker\nGoogle Workspace' },
+    'Lumni': { tag: 'Technology Intern · Nov 2026 – Jan 2027', text: 'Working with the Technology team to automate the creation of application calls for university and corporate-fund opportunities.' },
+    'Administrative Monitor': { tag: 'Programming Section, Systems Engineering · 2025 – 2026', text: 'Supported semester planning, exam scheduling, faculty assignments and class organization.\nActed as a liaison between faculty and students.' },
+    'Academic Monitor': { tag: 'Introduction to Programming · 2025', text: 'Supported 20–25 students each week by answering questions, guiding exercises and explaining programming concepts.' },
     'Tecnológico de Monterrey Bootcamp': { tag: '2nd place · 2022', text: 'Second place at the Tecnológico de Monterrey bootcamp.' },
     'Science & Technology Fair': { tag: 'Winner · 2021', text: 'First place at the Science & Technology Fair.' },
     'Insignia Magis': { tag: 'Pontificia Universidad Javeriana · 2025', text: 'Insignia Magis, awarded by Javeriana.' },
     'Volunteering experiences': { tag: 'Volunteering', text: 'Hospital Universitario San Ignacio: about 100 hours (2024)\nAlegrías del Saber Kindergarten: 80 hours (2022 – 2023)' },
-    'Product management': { tag: 'What I care about', text: 'Product Owner of Eventix: strategy, interviews, Lean Canvas and a prioritized backlog across 7 sprints.' },
-    'Data': { tag: 'What I care about', text: 'I work with SQL, PostgreSQL, MongoDB and Python.' },
-    'AI': { tag: 'What I care about', text: 'Eventix includes an AI recommendation assistant, and I have built a classifier with SVM and neural networks.' },
-    'Building things that solve real problems': { tag: 'What I care about', text: 'MatchIng, Eventix and MedTrack, each taken from the idea to working software.' }
+    'Product management': { tag: 'What I care about', text: 'I enjoy understanding users, organizing ideas and turning problems into products people can use.' },
+    'Data': { tag: 'What I care about', text: 'I enjoy working with SQL, PostgreSQL, MongoDB and Python to explore and understand data.' },
+    'AI': { tag: 'What I care about', text: 'I am interested in exploring how artificial intelligence can be used to solve practical problems.' },
+    'Building things that solve real problems': { tag: 'What I care about', text: 'MatchIng, Eventix and MedTrack are examples of projects where I have helped turn ideas into working software.' }
   },
   engineering: [
-    ['Technology', 'The tools I use to turn ideas into working things.'],
-    ['Creating new things', 'Building things that solve real problems is what I enjoy most.'],
-    ['Learning', 'Always picking up something new, in class and outside of it.'],
-    ['AI', 'One of the areas I want to keep growing in.'],
-    ['Data', 'Another area I am growing into, next to product.']
+    ['Product Management', 'I enjoy turning ideas into products that solve real problems.'],
+    ['Data', 'I like working with data to find patterns and better understand problems.'],
+    ['AI', 'I am interested in exploring how artificial intelligence can be used in everyday life.'],
+    ['Software Development', 'I enjoy learning new technologies and building things myself.']
   ],
-  purpose: { title: 'Engineering for people', text: 'My goal: use engineering to improve the world and the situation of people.' },
-  paths: [   // "What drives me": each path is an area I enjoy. Edit the texts freely. outfit = which look she wears there
+  purpose: { title: 'Engineering for people', text: 'I believe technology should make life easier and help solve real problems.' },
+  paths: [
     { label: 'Product', title: 'Product management', text: 'Turning real problems into products people want to use.', props: ['clipboard', 'bulb'], outfit: 1, at: [62, 60], ctrl: [128, 50] },
     { label: 'Data', title: 'Data', text: 'Using data to understand what people actually need.', props: ['chart', 'book'], outfit: 2, at: [322, 60], ctrl: [256, 50] },
-    { label: 'AI', title: 'Artificial intelligence', text: 'Using AI to make more useful things possible.', props: ['chip'], outfit: 4, at: [62, 166], ctrl: [128, 178] },
-    { label: 'Build', title: 'Building things', text: 'Taking an idea all the way to something people can use.', props: ['laptop', 'puzzle'], outfit: 3, at: [322, 166], ctrl: [256, 178] }
+    { label: 'AI', title: 'Artificial intelligence', text: 'Exploring how AI can make useful things possible.', props: ['chip'], outfit: 4, at: [62, 166], ctrl: [128, 178] },
+    { label: 'Build', title: 'Software development', text: 'Taking an idea all the way to something people can use.', props: ['laptop', 'puzzle'], outfit: 3, at: [322, 166], ctrl: [256, 178] }
   ],
-  next: 'I want to keep growing in product management, data and AI, and keep building things that solve real problems. If that sounds useful for your team, let us talk.',
+  next: 'I want to keep learning, exploring new technologies and building useful things. I am especially interested in product management, data and AI, and excited to see where these interests take me.',
   beyond: [
-    ['Formula 1', 'The poster on my wall, always.'],
-    ['Painting', 'The easel by the window always has something unfinished.'],
-    ['Cooking', 'There is a cookbook somewhere in this room.'],
-    ['Music', 'Those headphones are rarely far away.']
+    ['Formula 1', 'I love following the races, the teams and the competition.'],
+    ['Painting', 'A way to be creative and try something different.'],
+    ['Cooking', 'I enjoy trying new recipes and experimenting in the kitchen.'],
+    ['Music', 'Always listening to something, whether I am working or relaxing.']
   ]
 };
 /* ================================================== */
