@@ -300,7 +300,15 @@ nav#map.open{display:flex}
 <div id="closeup" hidden></div>
 <div id="intro" role="dialog" aria-label="Welcome">
   <div class="eyebrow">WELCOME</div>
-  <h2 id="introName">Sofía</h2>
+  <h2 id="introName">Sofía Sierra Garzón</h2>
+<script>
+window.onerror = function (msg, src, line, col) {
+  var d = document.createElement('div');
+  d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;background:#c0392b;color:#fff;padding:12px;font:14px monospace';
+  d.textContent = 'Error: ' + msg + ' (línea ' + line + ', columna ' + col + ')';
+  document.body.appendChild(d);
+};
+</script>
   <div class="sub">GET TO KNOW ME AND MY WORK</div>
   <div class="doorway" id="doorway" role="button" tabindex="0" aria-label="Open the door"><div class="door" id="door"><i></i><i></i><i></i><span class="knob"></span></div></div>
 </div>
