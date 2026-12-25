@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -245,6 +244,35 @@ nav#map.open{display:flex}
 .parkbox .burst{position:absolute;pointer-events:none;z-index:4}
 .nbar2 h3{margin:2px 0 4px;font-size:clamp(16px,2vw,21px);font-weight:600}
 .nbar2 .same{color:#b45a2a;font-weight:600}
+
+/* ===== contact: ringing phone ===== */
+.abtns{display:flex;gap:10px;flex:0 0 auto;flex-wrap:wrap;align-items:center}
+#call{position:fixed;inset:0;z-index:30;background:#2f7a75;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;animation:callin .4s steps(6) both;overflow:auto}
+@keyframes callin{from{opacity:0}to{opacity:1}}
+#call>[data-hang]{position:absolute;top:14px;right:14px}
+.callwrap{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,48px);flex-wrap:wrap}
+.phonebtn{position:relative;background:none;border:0;padding:0;cursor:pointer;width:clamp(220px,32vw,380px);flex:none}
+.phonebtn:focus-visible{outline:3px solid var(--glow);outline-offset:6px}
+.phonebtn svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 0 rgba(0,0,0,.28))}
+#call:not(.answered) .phonebtn svg{animation:phshake .5s linear infinite}
+@keyframes phshake{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-4px,0) rotate(-1.6deg)}30%{transform:translate(4px,-2px) rotate(1.6deg)}45%{transform:translate(-4px,0) rotate(-1.2deg)}60%{transform:translate(3px,-1px) rotate(1.2deg)}80%{transform:translate(0,0) rotate(0)}}
+.phonebtn .hs{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.3,1.4,.4,1)}
+#call.answered .phonebtn .hs{transform:translate(-26px,-46px) rotate(-24deg)}
+#call:not(.answered) .phonebtn .hs{animation:hsjig .5s linear infinite}
+@keyframes hsjig{50%{transform:translateY(-3px)}}
+.waves rect{fill:#fff3b0;animation:wave .6s steps(2) infinite}
+.waves rect:nth-child(2n){animation-delay:.3s}
+#call.answered .waves{display:none}
+@keyframes wave{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+.ringtxt{position:absolute;left:50%;top:-6%;transform:translateX(-50%);font-family:var(--label);font-size:clamp(11px,1.6vw,16px);letter-spacing:2px;color:#fff3b0;text-shadow:2px 2px 0 #1d4f4b;white-space:nowrap;animation:wave .6s steps(2) infinite}
+#call.answered .ringtxt{display:none}
+.callcard{background:var(--paper);color:var(--ink);padding:clamp(16px,3vw,26px);width:min(92vw,400px);box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--paper2),8px 8px 0 6px rgba(0,0,0,.3);animation:rise .5s cubic-bezier(.3,1.1,.4,1) both}
+.callcard[hidden]{display:none}
+.callcard h3{margin:6px 0 8px;font-size:clamp(24px,3.4vw,32px);line-height:1.1;font-weight:600}
+.callcard p{margin:6px 0;font-size:16px;line-height:1.4}
+.callcard .links a{overflow-wrap:anywhere}
+.callhint{font-family:var(--label);font-size:11px;letter-spacing:1.5px;color:#fff3b0;text-align:center;text-shadow:2px 2px 0 #1d4f4b}
+#call.answered .callhint{display:none}
 </style>
 </head>
 <body>
@@ -285,25 +313,59 @@ nav#map.open{display:flex}
 const CONFIG = {
   name: 'Sofía',
   fullName: 'Sofía Sierra Garzón',
-  headline: 'Systems Engineering student at Pontificia Universidad Javeriana',
+  headline: 'Systems Engineering student at Pontificia Universidad Javeriana · Product, Data & AI',
   cvUrl: '',                 // paste a public link to your CV (PDF) here
-  contact: { email: '', linkedin: '', github: '' },   // add full links, e.g. https://github.com/you
+  contact: { email: 'sofia.sierrag06@gmail.com', email2: 'sofia-sierra@javeriana.edu.co', linkedin: 'https://www.linkedin.com/in/sofia-sierra-garzon-23a6973a0', github: 'https://github.com/sofia-sierra2' },
   projects: [
-    { name: 'MatchIng', role: 'Project Lead', problem: '', contribution: '', stack: [], github: '' },
-    { name: 'Eventix',  role: 'Product Owner', problem: '', contribution: '', stack: [], github: '' },
-    { name: 'MedTrack', role: 'Software Engineer', problem: '', contribution: '', stack: [], github: '' }
+    { name: 'MatchIng', role: 'Project Lead',
+      line: 'Mobile-first platform that connects students with Faculty opportunities (FING FUTURE 2026 pilot).',
+      problem: 'Connecting students with the opportunities their Faculty offers, in one mobile-first platform.',
+      contribution: 'I lead the FING FUTURE 2026 pilot. It is built with Next.js and Supabase (PostgreSQL with row-level security), and user consent is handled under Colombia\u2019s Law 1581 of 2012.',
+      stack: ['Next.js', 'Supabase', 'PostgreSQL', 'Row-level security'], github: '' },
+    { name: 'Eventix', role: 'Product Owner',
+      line: 'Venue marketplace with AR space visualization and an AI recommendation assistant. 7 Scrum sprints, team of 5.',
+      problem: 'A venue-discovery marketplace for Colombia where people can see spaces in augmented reality and get AI recommendations.',
+      contribution: 'I led product strategy and validated the problem through interviews with 3 industry experts and potential users, then built the Lean Canvas and market analysis. I designed the PostgreSQL schema, using EXCLUDE constraints to prevent double bookings and UNIQUE constraints for payment idempotency. I led 7 Scrum sprints for a 5-person team and prioritized the backlog.',
+      stack: ['Product strategy', 'Lean Canvas', 'Scrum', 'PostgreSQL', 'AR', 'AI'], github: '' },
+    { name: 'MedTrack', role: 'Software Engineer',
+      line: 'Medication management platform. Python and FastAPI backend, Docker, CI/CD, MongoDB Atlas. Team of 6.',
+      problem: 'A platform to manage medication.',
+      contribution: 'I built backend features with Python, FastAPI and REST APIs, containerized the services with Docker and automated deployment with GitHub Actions. I led the MongoDB Atlas persistence and migration plan, fixed persistence issues and removed the legacy SQLite. The backend has 191 tests with 89.5% coverage. Team of 6, working in Scrum.',
+      stack: ['Python', 'FastAPI', 'REST', 'Docker', 'GitHub Actions', 'MongoDB Atlas'], github: '' }
+    /* More projects (add only the facts you can back up, then remove the comment marks):
+    , { name: 'SmartPark', role: '...', line: '', problem: '', contribution: '', stack: [], github: '' }
+    , { name: 'Mars rover simulator', role: 'Developer', line: 'C++ command system for a Mars rover simulation.', problem: '', contribution: '', stack: ['C++'], github: '' }
+    */
   ],
   education: {
     university: 'Pontificia Universidad Javeriana', degree: 'Systems Engineering', gpa: '4.62 / 5.0',
     school: 'Marymount School Medellín',
-    extra: ['Languages and certifications']
+    extra: ['Languages']
   },
-  about: 'I study Systems Engineering at Pontificia Universidad Javeriana. I am interested in product management, data and AI, and in building things that solve real problems.',
+  about: 'I study Systems Engineering at Pontificia Universidad Javeriana (GPA 4.62/5.0). I like to own a product from the problem to the code: I have been a Product Owner and a Project Lead, and I also write backend software in Python. I am interested in product management, data and AI.',
   interests: ['Product management', 'Data', 'AI', 'Building things that solve real problems'],
   achievements: ['Tecnológico de Monterrey Bootcamp', 'Science & Technology Fair', 'Insignia Magis', 'Volunteering experiences'],
   experience: ['Lumni', 'Administrative Monitor', 'Academic Monitor'],
-  skills: ['Programming', 'Product skills'],
-  info: {},   // optional extra text per item, e.g. info: { 'Lumni': { tag: 'Intern', text: 'What I did there.' } }
+  skills: ['Product', 'Data & Code', 'Tools'],
+  info: {
+    'Pontificia Universidad Javeriana': { tag: 'B.Sc. Systems Engineering · 2024 – Present', text: '5th semester\nCumulative GPA 4.62 / 5.0' },
+    'Marymount School Medellín': { tag: 'High school · 2012 – 2024', text: 'High School Diploma\nCambridge IGCSE and Colombian curriculum' },
+    'Languages': { tag: 'Languages', text: 'Spanish: native\nEnglish: C1, IELTS 8.0 (2024)\nFrench: B1, DELF B1 (2023)' },
+    'Product': { tag: 'Skills', text: 'Scrum and backlog management\nLean Canvas and market analysis\nUser interviews' },
+    'Data & Code': { tag: 'Skills', text: 'Python, SQL, Java, C++\nPostgreSQL and MongoDB\nMicrosoft Excel' },
+    'Tools': { tag: 'Skills', text: 'FastAPI and REST APIs\nGit, GitHub and GitHub Actions\nDocker\nGoogle Workspace' },
+    'Lumni': { tag: 'Technology Intern · Nov 2026 – Jan 2027', text: 'Technology team.\nAutomating the creation of application calls for university and corporate-fund opportunities.' },
+    'Administrative Monitor': { tag: 'Programming Section, Systems Engineering · 2025 – 2026', text: 'Supported semester planning: exam scheduling, faculty assignments and class organization.\nActed as the liaison between faculty and students to keep programming courses running smoothly.' },
+    'Academic Monitor': { tag: 'Introduction to Programming · 2025', text: 'Supported a class of 20 to 25 students, 4 hours a week.\nAnswered questions, guided exercises and reinforced core concepts.' },
+    'Tecnológico de Monterrey Bootcamp': { tag: '2nd place · 2022', text: 'Second place at the Tecnológico de Monterrey bootcamp.' },
+    'Science & Technology Fair': { tag: 'Winner · 2021', text: 'First place at the Science & Technology Fair.' },
+    'Insignia Magis': { tag: 'Pontificia Universidad Javeriana · 2025', text: 'Insignia Magis, awarded by Javeriana.' },
+    'Volunteering experiences': { tag: 'Volunteering', text: 'Hospital Universitario San Ignacio: about 100 hours (2024)\nAlegrías del Saber Kindergarten: 80 hours (2022 – 2023)' },
+    'Product management': { tag: 'What I care about', text: 'Product Owner of Eventix: strategy, interviews, Lean Canvas and a prioritized backlog across 7 sprints.' },
+    'Data': { tag: 'What I care about', text: 'I work with SQL, PostgreSQL, MongoDB and Python.' },
+    'AI': { tag: 'What I care about', text: 'Eventix includes an AI recommendation assistant, and I have built a classifier with SVM and neural networks.' },
+    'Building things that solve real problems': { tag: 'What I care about', text: 'MatchIng, Eventix and MedTrack, each taken from the idea to working software.' }
+  },
   engineering: [
     ['Technology', 'The tools I use to turn ideas into working things.'],
     ['Creating new things', 'Building things that solve real problems is what I enjoy most.'],
@@ -329,6 +391,11 @@ const CONFIG = {
 /* ================================================== */
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Email link: Gmail addresses open Gmail's compose window in a new tab; any other address opens the visitor's mail app. */
+const MAIL_SUBJECT = 'Hello Sofía, I found your portfolio';
+const mailA = addr => /@gmail\.com$/i.test(addr)
+  ? `<a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(addr)}&su=${encodeURIComponent(MAIL_SUBJECT)}" target="_blank" rel="noopener">${esc(addr)}</a>`
+  : `<a href="mailto:${esc(addr)}?subject=${encodeURIComponent(MAIL_SUBJECT)}">${esc(addr)}</a>`;
 const chips = (a, big) => '<div class="chips">' + a.map(x => `<span class="chip${big ? ' big' : ''}">${esc(x)}</span>`).join('') + '</div>';
 const KICK = (t) => `<div class="kick">${esc(t)}</div>`;
 
@@ -363,7 +430,8 @@ const SECTIONS = {
     CONFIG.beyond.map(([a, b]) => `<div class="card"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('') },
   contact: { title: 'Say hello', kick: 'HEADPHONES · CONTACT', html: () => {
     const c = CONFIG.contact, L = [];
-    if (c.email) L.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
+    if (c.email) L.push(mailA(c.email));
+    if (c.email2) L.push(mailA(c.email2));
     if (c.linkedin) L.push(`<a href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
     if (c.github) L.push(`<a href="${esc(c.github)}" target="_blank" rel="noopener">GitHub</a>`);
     if (CONFIG.cvUrl) L.push(`<a href="${esc(CONFIG.cvUrl)}" target="_blank" rel="noopener">Open my CV</a>`);
@@ -377,11 +445,11 @@ const SECTIONS = {
   recruiter: { title: 'In 30 seconds', kick: 'RECRUITER VIEW', html: () => {
     const e = CONFIG.education;
     return `<p><b>${esc(CONFIG.name)}.</b> ${esc(CONFIG.headline)}. GPA ${esc(e.gpa)}.</p>` +
-      `<div class="sec">PROJECTS</div><ul class="tl">${CONFIG.projects.map(p => `<li>${esc(p.name)}, ${esc(p.role)}</li>`).join('')}</ul>` +
-      `<div class="sec">EXPERIENCE</div><ul class="tl">${CONFIG.experience.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
+      `<div class="sec">PROJECTS</div><ul class="tl">${CONFIG.projects.map(p => `<li><b>${esc(p.name)}</b>, ${esc(p.role)}.${p.line ? ' ' + esc(p.line) : ''}</li>`).join('')}</ul>` +
+      `<div class="sec">EXPERIENCE</div><ul class="tl">${CONFIG.experience.map(x => { const t = (CONFIG.info[x] || {}).tag; return `<li><b>${esc(x)}</b>${t ? ', ' + esc(t) : ''}</li>`; }).join('')}</ul>` +
       `<div class="sec">ACHIEVEMENTS</div><ul class="tl">${CONFIG.achievements.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
-      `<div class="sec">FOCUS</div>` + chips(CONFIG.interests) +
-      `<button class="pxbtn hot" type="button" data-go="contact">Contact</button> <button class="pxbtn" type="button" data-go="projects">Explore the room</button>`; } }
+      `<div class="sec">TOOLS</div>` + chips(['Python', 'FastAPI', 'SQL', 'Next.js', 'Docker', 'Scrum']) + `<div class="sec">FOCUS</div>` + chips(CONFIG.interests) +
+      `<button class="pxbtn hot" type="button" data-go="contact">Contact me</button> <button class="pxbtn" type="button" data-go="projects">Explore the room</button>`; } }
 };
 
 /* ---------- Hotspots (rect = x,y,w,h in room pixels; stand = where she walks to) ---------- */
@@ -788,6 +856,7 @@ function say(text, ms) { bubAt = null; bub.textContent = text; bub.style.display
 function placeBubble() { if (bub.style.display === 'none') return; const b = cv.getBoundingClientRect(), s = stage.getBoundingClientRect(); const p = bubAt || hero; bub.style.left = (p.x / W * b.width + b.left - s.left) + 'px'; bub.style.top = ((p.y - (bubAt ? 6 : 52)) / H * b.height + b.top - s.top) + 'px'; }
 
 function render(id) {
+  if (id === 'contact') return openCall();
   const S = SECTIONS[id]; if (!S) return;
   if (CUREG.includes(id)) return openCloseup(id);
   openId = id; panel.hidden = false; hint.style.display = 'none';
@@ -852,8 +921,8 @@ cv.addEventListener('pointermove', e => {
   if (hovered) { const s = stage.getBoundingClientRect(); tip.textContent = hovered.label; tip.style.display = 'block'; tip.style.left = (e.clientX - s.left) + 'px'; tip.style.top = (e.clientY - s.top) + 'px'; } else tip.style.display = 'none';
 });
 cv.addEventListener('pointerleave', () => { hovered = null; tip.style.display = 'none'; });
-panel.addEventListener('click', e => { if (e.target.id === 'pClose') closePanel(); const go = e.target.closest('[data-go]'); if (go) goTo(go.dataset.go); });
-addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+panel.addEventListener('click', e => { if (e.target.id === 'pClose') closePanel(); const go = e.target.closest('[data-go]'); if (go) { if (go.dataset.go === 'contact') openCall(); else goTo(go.dataset.go); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !callEl) closePanel(); });
 
 document.getElementById('btnRecruiter').onclick = () => { clearTimeout(openTimer); render('recruiter'); };
 const btnMenu = document.getElementById('btnMenu');
@@ -931,7 +1000,7 @@ function buildCloseup(id, S) {
   else if (id === 'achievements') { cls = 'sc-case'; const rows = []; for (let i = 0; i < items.length; i += 2) rows.push(items.slice(i, i + 2)); scene = rows.map(row => `<div class="objrow">${row.map(ob).join('')}</div>`).join(''); hint = 'CLICK ONE TO TURN IT OVER'; }
   else if (id === 'about') { cls = 'sc-about'; hint = 'DRAG THE BUBBLES AROUND · CLICK ONE FOR MORE';
     const cvb = CONFIG.cvUrl ? `<a class="pxbtn hot" href="${esc(CONFIG.cvUrl)}" target="_blank" rel="noopener">Download my CV</a>` : `<span class="pxbtn off">CV coming soon</span>`;
-    scene = `<div class="awrap"><div class="mebox"></div>${items.map((it, i) => `<button class="obj d" type="button" data-i="${i}"><span data-spr="${it.sprite}"></span><span class="lbl">${esc(it.t)}</span></button>`).join('')}</div><div class="abar"><div><div class="kick">ABOUT ME</div><p>${esc(CONFIG.about)}</p></div>${cvb}</div>`; }
+    scene = `<div class="awrap"><div class="mebox"></div>${items.map((it, i) => `<button class="obj d" type="button" data-i="${i}"><span data-spr="${it.sprite}"></span><span class="lbl">${esc(it.t)}</span></button>`).join('')}</div><div class="abar"><div><div class="kick">ABOUT ME</div><p>${esc(CONFIG.about)}</p></div><div class="abtns">${cvb}<button class="pxbtn hot" id="aboutContact" type="button">Contact me</button></div></div>`; }
   else if (id === 'next') { cls = 'sc-about sc-next'; hint = 'PICK A PATH · THEY ALL LEAD TO THE SAME PLACE';
     scene = `<div class="awrap parkwrap"><div class="parkbox"><canvas class="parkc" width="384" height="216"></canvas><canvas class="parkfx" width="384" height="216"></canvas><div class="goalbar"><span>ONE GOAL</span>${esc(CONFIG.purpose.title)}</div></div></div><div class="abar nbar2"><div><div class="kick"></div><h3></h3><p></p></div><button class="pxbtn hot" id="nGo" type="button">Get in touch</button></div>`; }
   else if (id === 'creative') { cls = 'sc-about sc-worldp'; hint = 'DRAG ANYTHING AROUND · THROW IT · CLICK FOR MORE';
@@ -939,7 +1008,7 @@ function buildCloseup(id, S) {
   else { cls = 'sc-desk'; scene = `<div class="deskmon"><b>~/projects</b><br>${items.map(i => '> ' + esc(i.t)).join('<br>')}<br><span style="opacity:.6">_</span></div><div class="objrow">${items.map(ob).join('')}</div>`; hint = 'CLICK ONE TO TURN IT OVER'; }
   cuEl.innerHTML = `<div class="cu-top"><button class="pxbtn" id="cuBack" type="button">← Back to room</button><div class="cu-title">${esc(S.title)}</div></div><div class="cu-scene ${cls}" id="cuScene">${scene}</div><div class="cu-hint">${hint}</div>`;
   hydrate(cuEl); if (id === 'creative' || id === 'about') cuEl.querySelector('.mebox').appendChild(heroSnap()); cuEl.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => cuEl.classList.add('show')));
-  const sc = cuEl.querySelector('#cuScene'); cuEl.querySelector('#cuBack').focus({ preventScroll: true });
+  const sc = cuEl.querySelector('#cuScene'); cuEl.querySelector('#cuBack').focus({ preventScroll: true }); const ab = cuEl.querySelector('#aboutContact'); if (ab) ab.onclick = openCall;
   if (id === 'education') setTimeout(() => sc.classList.add('sorted'), REDUCE ? 0 : 450);
   sc.addEventListener('click', e => { if (id === 'about' || id === 'next' || id === 'creative') return; const b = e.target.closest('[data-i]'); if (!b) return; const it = items[+b.dataset.i]; if (id === 'education') openBook(it); else if (id === 'experience') { if (b.classList.contains('active')) flipCard(it); else { idx = +b.dataset.i; layout(); } } else flipCard(it); });
   if (id === 'about') aboutPhysics(sc, items);
@@ -1030,7 +1099,7 @@ function nextPark(sc) {
     const step = now => { if (!sc.isConnected) return; const d = Math.min(tot, (now - t0) / 1000 * sp * (REDUCE ? 99 : 1)); let k = 1; while (k < L.length - 1 && L[k] < d) k++; const f = (d - L[k - 1]) / Math.max(.001, L[k] - L[k - 1]), x = rt[k - 1][0] + (rt[k][0] - rt[k - 1][0]) * f, y = rt[k - 1][1] + (rt[k][1] - rt[k - 1][1]) * f; place(hero, x, y, REDUCE ? 0 : Math.abs(Math.sin(d * .55)) * 2.6 * (parseFloat(box.style.getPropertyValue('--u')) || 1));
       if (d >= tot) { walking = false; wear(j, true); show(j); run(); return; } requestAnimationFrame(step); }; requestAnimationFrame(step); };
   const go = j => { want = j; run(); };
-  sts.forEach(b => b.onclick = () => go(+b.dataset.i)); sc.querySelector('#nGo').onclick = () => { closeCloseup(); setTimeout(() => goTo('contact'), 600); };
+  sts.forEach(b => b.onclick = () => go(+b.dataset.i)); sc.querySelector('#nGo').onclick = () => openCall();
   place(hero, HOME[0], HOME[1]); wear(-1, false); show(-1);
   /* ---- sizing ---- */
   const fit = () => { const w = wrap.clientWidth, h = wrap.clientHeight, s = Math.max(.5, Math.min(w / W0, h / H0)); box.style.width = W0 * s + 'px'; box.style.height = H0 * s + 'px'; box.style.setProperty('--u', s + 'px'); };
@@ -1073,7 +1142,47 @@ function flipCard(it) {
 }
 function closeCloseup() { if (!cuOpen) return; clearTimeout(cuTimer); document.querySelectorAll('.cu-layer').forEach(l => l.remove()); cuEl.classList.remove('show'); cv.style.transform = 'translate(-50%,-50%) scale(1)'; const id = cuOpen; cuOpen = null; setTimeout(() => { if (!cuOpen) { cuEl.hidden = true; cuEl.innerHTML = ''; cuEl._key = null; } }, REDUCE ? 0 : 450); }
 cuEl.addEventListener('click', e => { if (e.target.id === 'cuBack') closeCloseup(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { const l = document.querySelectorAll('.cu-layer'); if (l.length) l[l.length - 1].remove(); else closeCloseup(); } else if (cuOpen && cuEl._key) cuEl._key(e); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (callEl) return closeCall(); const l = document.querySelectorAll('.cu-layer'); if (l.length) l[l.length - 1].remove(); else closeCloseup(); } else if (cuOpen && cuEl._key) cuEl._key(e); });
+
+/* ---------- Contact: ringing phone ---------- */
+let callEl = null, callAudio = null, ringTimer = 0, callTimer = 0;
+const PHONE = `<svg viewBox="0 0 200 170" shape-rendering="crispEdges" aria-hidden="true">
+<g class="waves"><rect x="6" y="40" width="10" height="4"/><rect x="0" y="52" width="10" height="4"/><rect x="6" y="64" width="10" height="4"/><rect x="184" y="40" width="10" height="4"/><rect x="190" y="52" width="10" height="4"/><rect x="184" y="64" width="10" height="4"/></g>
+<rect x="20" y="104" width="160" height="50" fill="#c0392b"/><rect x="28" y="94" width="144" height="12" fill="#c0392b"/><rect x="28" y="94" width="144" height="3" fill="#e0604f"/><rect x="20" y="148" width="160" height="8" fill="#8f2a20"/><rect x="12" y="154" width="176" height="6" fill="#2a2d38"/>
+<rect x="46" y="78" width="12" height="18" fill="#2a2d38"/><rect x="142" y="78" width="12" height="18" fill="#2a2d38"/>
+<rect x="68" y="102" width="64" height="4" fill="#8f2a20"/>
+<circle cx="100" cy="128" r="25" fill="#f4efe4"/><circle cx="100" cy="128" r="25" fill="none" stroke="#2a2d38" stroke-width="3"/>
+<g fill="#2a2d38"><circle cx="100" cy="109" r="3.6"/><circle cx="113" cy="113" r="3.6"/><circle cx="120" cy="124" r="3.6"/><circle cx="118" cy="137" r="3.6"/><circle cx="108" cy="146" r="3.6"/><circle cx="92" cy="146" r="3.6"/><circle cx="82" cy="137" r="3.6"/><circle cx="80" cy="124" r="3.6"/><circle cx="87" cy="113" r="3.6"/></g>
+<circle cx="100" cy="128" r="8" fill="#c0392b"/><circle cx="100" cy="128" r="3" fill="#2a2d38"/>
+<g class="hs"><rect x="30" y="64" width="140" height="14" fill="#2a2d38"/><rect x="30" y="64" width="140" height="3" fill="#4a4f60"/><rect x="22" y="56" width="30" height="28" fill="#2a2d38"/><rect x="22" y="56" width="30" height="4" fill="#4a4f60"/><rect x="148" y="56" width="30" height="28" fill="#2a2d38"/><rect x="148" y="56" width="30" height="4" fill="#4a4f60"/><rect x="26" y="62" width="8" height="4" fill="#e8c46a"/><rect x="166" y="62" width="8" height="4" fill="#e8c46a"/></g>
+</svg>`;
+function ringStart() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const ac = new AC(); callAudio = ac; if (ac.resume) ac.resume();
+    const ring = () => { if (!callAudio) return; const t0 = ac.currentTime + .05, o = ac.createOscillator(), gn = ac.createGain(); o.type = 'triangle'; o.connect(gn); gn.connect(ac.destination); gn.gain.setValueAtTime(0, t0);
+      for (const s of [0, .55]) { gn.gain.setValueAtTime(.16, t0 + s); gn.gain.setValueAtTime(0, t0 + s + .4); for (let k = 0; k < 10; k++) o.frequency.setValueAtTime(k % 2 ? 1250 : 950, t0 + s + k * .04); }
+      o.start(t0); o.stop(t0 + 1.2); };
+    ring(); ringTimer = setInterval(ring, 2200);
+  } catch (err) {}
+}
+function ringStop() { clearInterval(ringTimer); if (callAudio) { try { callAudio.close(); } catch (err) {} callAudio = null; } }
+function closeCall() { ringStop(); clearTimeout(callTimer); if (callEl) { callEl.remove(); callEl = null; } }
+function answerCall() { if (!callEl || callEl.classList.contains('answered')) return; callEl.classList.add('answered'); ringStop(); clearTimeout(callTimer); const c = callEl.querySelector('.callcard'); c.hidden = false; const a = c.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+function openCall() {
+  if (callEl) return; clearTimeout(openTimer); bub.style.display = 'none';
+  const c = CONFIG.contact, L = [];
+  if (c.email) L.push(mailA(c.email));
+  if (c.email2) L.push(mailA(c.email2));
+  if (c.linkedin) L.push(`<a href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+  if (c.github) L.push(`<a href="${esc(c.github)}" target="_blank" rel="noopener">GitHub</a>`);
+  if (CONFIG.cvUrl) L.push(`<a href="${esc(CONFIG.cvUrl)}" target="_blank" rel="noopener">Open my CV</a>`);
+  const d = document.createElement('div'); d.id = 'call'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Contact me');
+  d.innerHTML = `<button class="pxbtn" type="button" data-hang>Hang up</button><div class="callwrap"><button class="phonebtn" type="button" aria-label="Answer the phone">${PHONE}<span class="ringtxt">RING RING!</span></button><div class="callcard" hidden><div class="kick">CALL ANSWERED · ${esc(CONFIG.name.toUpperCase())}</div><h3>Contact me</h3><p>Hi! The best way to reach me:</p><div class="links">${L.length ? L.join('') : '<span class="off">CONTACT LINKS COMING SOON</span>'}</div></div></div><div class="callhint">THE PHONE IS RINGING · CLICK IT TO ANSWER</div>`;
+  d.addEventListener('click', e => { if (e.target.closest('[data-hang]')) closeCall(); else if (e.target.closest('.phonebtn')) answerCall(); });
+  document.body.appendChild(d); callEl = d; d.querySelector('.phonebtn').focus({ preventScroll: true });
+  ringStart(); callTimer = setTimeout(answerCall, REDUCE ? 400 : 4200);
+}
 
 /* ---------- Loop ---------- */
 buildRoom();
