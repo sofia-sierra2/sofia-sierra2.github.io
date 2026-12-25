@@ -326,26 +326,36 @@ const CONFIG = {
   stack: ['Next.js', 'Supabase', 'PostgreSQL'],
   github: ''
 },
-    { name: 'Eventix', role: 'Product Owner',
-      line: 'Venue marketplace with AR space visualization and an AI recommendation assistant. 7 Scrum sprints, team of 5.',
-      problem: 'A venue-discovery marketplace for Colombia where people can see spaces in augmented reality and get AI recommendations.',
-      contribution: 'I led product strategy and validated the problem through interviews with 3 industry experts and potential users, then built the Lean Canvas and market analysis. I designed the PostgreSQL schema, using EXCLUDE constraints to prevent double bookings and UNIQUE constraints for payment idempotency. I led 7 Scrum sprints for a 5-person team and prioritized the backlog.',
-      stack: ['Product strategy', 'Lean Canvas', 'Scrum', 'PostgreSQL', 'AR', 'AI'], github: '' },
-    { name: 'MedTrack', role: 'Software Engineer',
-      line: 'Medication management platform. Python and FastAPI backend, Docker, CI/CD, MongoDB Atlas. Team of 6.',
-      problem: 'A platform to manage medication.',
-      contribution: 'I built backend features with Python, FastAPI and REST APIs, containerized the services with Docker and automated deployment with GitHub Actions. I led the MongoDB Atlas persistence and migration plan, fixed persistence issues and removed the legacy SQLite. The backend has 191 tests with 89.5% coverage. Team of 6, working in Scrum.',
-      stack: ['Python', 'FastAPI', 'REST', 'Docker', 'GitHub Actions', 'MongoDB Atlas'], github: '' }
+    {
+  name: 'Eventix',
+  role: 'Product Owner',
+  line: 'An events marketplace where users can explore venues using AR and get AI recommendations.',
+  problem: 'Finding and comparing event venues can be time-consuming.',
+  contribution: 'I led product planning, interviewed 3 industry experts and around 30 potential users, and created the Lean Canvas and market analysis. I also designed the PostgreSQL database and led 7 Scrum sprints with a team of 5.',
+  stack: ['Product Management', 'Scrum', 'PostgreSQL', 'AR', 'AI'],
+  github: ''
+},
+    {
+  name: 'MedTrack',
+  role: 'Software Engineer',
+  line: 'A platform that helps users manage medications and reminders.',
+  problem: 'Managing medication schedules and keeping track of doses can be difficult.',
+  contribution: 'I developed backend features using Python and FastAPI, set up Docker and GitHub Actions, and worked on the migration to MongoDB Atlas. The backend has 191 tests and 89.5% test coverage. Worked in a team of 6 using Scrum.',
+  stack: ['Python', 'FastAPI', 'REST APIs', 'Docker', 'MongoDB', 'GitHub Actions'],
+  github: ''
+}
     /* More projects (add only the facts you can back up, then remove the comment marks):
     , { name: 'SmartPark', role: '...', line: '', problem: '', contribution: '', stack: [], github: '' }
     , { name: 'Mars rover simulator', role: 'Developer', line: 'C++ command system for a Mars rover simulation.', problem: '', contribution: '', stack: ['C++'], github: '' }
     */
   ],
   education: {
-    university: 'Pontificia Universidad Javeriana', degree: 'Systems Engineering', gpa: '4.62 / 5.0',
-    school: 'Marymount School Medellín',
-    extra: ['Languages']
-  },
+  university: 'Pontificia Universidad Javeriana',
+  degree: 'Systems Engineering',
+  gpa: '4.62 / 5.0',
+  school: 'Marymount School Medellín',
+  extra: ['Languages']
+},
 about: 'I am a Systems Engineering student at Pontificia Universidad Javeriana with experience in product management, team leadership and backend development with Python. I enjoy building software, working with data and exploring how AI can solve real-world problems.',  interests: ['Product management', 'Data', 'AI', 'Building things that solve real problems'],
   achievements: ['Tecnológico de Monterrey Bootcamp', 'Science & Technology Fair', 'Insignia Magis', 'Volunteering experiences'],
   experience: ['Lumni', 'Administrative Monitor', 'Academic Monitor'],
